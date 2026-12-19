@@ -537,7 +537,11 @@ function scanPush(cfg, localRules, opts, findings) {
         } catch {
           continue;
         }
-        scanContent(displayPath, buf, cfg, localRules, "push", findings);
+        const contentFindings = [];
+        scanContent(rel, buf, cfg, localRules, "push", contentFindings);
+        for (const cf of contentFindings) {
+          findings.push({ ...cf, file: displayPath });
+        }
       }
     }
   }
