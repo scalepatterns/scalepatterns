@@ -64,7 +64,6 @@ export const EDITORIAL_PRINCIPLES: string[] = [
 ];
 
 export const CONTENT_ACCURACY_PARAGRAPHS: string[] = [
-  "Topics are continuously reviewed against authoritative primary sources such as IETF RFCs, NIST and OWASP publications, and official cloud and database documentation. Where primary sources are cited, links are displayed alongside the topic.",
   "Technology evolves quickly and subtle inaccuracies can appear over time. When a repository URL is configured, each topic provides a direct inaccuracy report workflow so readers can flag outdated specifications, ambiguous quiz questions, or unclear explanations with supporting references.",
 ];
 

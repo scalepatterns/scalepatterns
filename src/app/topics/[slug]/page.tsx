@@ -132,7 +132,7 @@ export default async function TopicPage({
   ];
 
   return (
-    <div className="xl:grid xl:grid-cols-[15rem_minmax(0,1fr)_13rem] xl:gap-8 2xl:grid-cols-[16rem_minmax(0,1fr)_15rem] 2xl:gap-12">
+    <div className="xl:grid xl:grid-cols-[15rem_minmax(0,1fr)_13rem] xl:gap-8 2xl:grid-cols-[18rem_minmax(0,1fr)_16rem] 2xl:gap-12">
       <TrackSidebar
         trackSlug={track.slug}
         trackTitle={track.title}

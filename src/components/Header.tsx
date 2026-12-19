@@ -54,16 +54,19 @@ function ScalePatternsLogo() {
 export function Header() {
   return (
     <header className="sticky top-0 z-40 border-b border-slate-200/80 bg-white/85 backdrop-blur-md dark:border-slate-800/80 dark:bg-slate-950/85">
-      <div className="mx-auto flex h-14 max-w-[1440px] items-center justify-between gap-4 px-4 sm:px-6 2xl:max-w-[1600px]">
-        <div className="flex items-center gap-6">
-          <Link href="/" className="flex items-center gap-2 font-bold tracking-tight">
+      <div className="mx-auto flex h-14 w-full max-w-[1800px] items-center justify-between gap-3 px-4 sm:gap-4 sm:px-6 lg:px-8 xl:px-10 2xl:px-14">
+        <div className="flex min-w-0 items-center gap-4 sm:gap-6">
+          <Link href="/" className="flex shrink-0 items-center gap-2 font-bold tracking-tight">
             <ScalePatternsLogo />
             <span className="hidden text-lg sm:inline">
               <span className="text-slate-900 dark:text-white">Scale</span>
               <span className="text-cyan-600 dark:text-cyan-400">Patterns</span>
             </span>
           </Link>
-          <nav aria-label="Primary navigation" className="flex items-center gap-4 text-sm font-medium text-slate-600 dark:text-slate-300">
+          <nav
+            aria-label="Primary navigation"
+            className="flex min-w-0 items-center gap-3 overflow-x-auto whitespace-nowrap text-sm font-medium text-slate-600 sm:gap-4 dark:text-slate-300"
+          >
             <Link href="/#streams" className="hover:text-cyan-700 dark:hover:text-cyan-400">
               Streams
             </Link>

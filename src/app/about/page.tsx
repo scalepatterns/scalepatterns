@@ -39,7 +39,7 @@ export default function AboutPage() {
   };
 
   return (
-    <div className="mx-auto max-w-4xl space-y-10">
+    <div className="w-full space-y-10">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
@@ -52,24 +52,35 @@ export default function AboutPage() {
         / <span>About</span>
       </div>
 
-      <section className="space-y-3">
-        <p className="font-mono text-xs font-semibold tracking-wider text-cyan-700 uppercase dark:text-cyan-400">
-          {SITE_CONFIG.positioning}
-        </p>
-        <h1 className="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl dark:text-slate-100">
-          About {SITE_CONFIG.brand}
-        </h1>
-        <p className="text-base leading-relaxed text-slate-600 dark:text-slate-300">
-          {SITE_CONFIG.description}
-        </p>
+      <section className="grid gap-6 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] lg:items-center lg:gap-10">
+        <div className="max-w-3xl space-y-3">
+          <p className="font-mono text-xs font-semibold tracking-wider text-cyan-700 uppercase dark:text-cyan-400">
+            {SITE_CONFIG.positioning}
+          </p>
+          <h1 className="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl dark:text-slate-100">
+            About {SITE_CONFIG.brand}
+          </h1>
+          <p className="text-base leading-relaxed text-slate-600 dark:text-slate-300">
+            {SITE_CONFIG.description}
+          </p>
+        </div>
+
+        <BrandOverview />
       </section>
 
-      <BrandOverview />
+      <div className="grid gap-6 lg:grid-cols-2">
+        <section className="space-y-3">
+          <h2 className="text-lg font-semibold text-slate-900 dark:text-slate-100">Our Mission</h2>
+          <MissionStatement />
+        </section>
 
-      <section className="space-y-3">
-        <h2 className="text-lg font-semibold text-slate-900 dark:text-slate-100">Our Mission</h2>
-        <MissionStatement />
-      </section>
+        <section className="space-y-3">
+          <h2 className="text-lg font-semibold text-slate-900 dark:text-slate-100">
+            Content Accuracy
+          </h2>
+          <ContentAccuracy />
+        </section>
+      </div>
 
       <section className="space-y-3">
         <h2 className="text-lg font-semibold text-slate-900 dark:text-slate-100">
@@ -78,32 +89,27 @@ export default function AboutPage() {
         <PhilosophyGrid />
       </section>
 
-      <section className="space-y-3">
-        <h2 className="text-lg font-semibold text-slate-900 dark:text-slate-100">
-          Editorial Principles
-        </h2>
-        <EditorialPrinciples />
-      </section>
+      <div className="grid gap-6 lg:grid-cols-2">
+        <section className="space-y-3">
+          <h2 className="text-lg font-semibold text-slate-900 dark:text-slate-100">
+            Editorial Principles
+          </h2>
+          <EditorialPrinciples />
+        </section>
 
-      <section className="space-y-3">
-        <h2 className="text-lg font-semibold text-slate-900 dark:text-slate-100">
-          Content Accuracy
-        </h2>
-        <ContentAccuracy />
-      </section>
+        <section className="space-y-3">
+          <h2 className="text-lg font-semibold text-slate-900 dark:text-slate-100">
+            Independence and Disclaimer
+          </h2>
+          <IndependenceDisclaimer />
+        </section>
+      </div>
 
       <section className="space-y-3">
         <h2 className="text-lg font-semibold text-slate-900 dark:text-slate-100">
           Core Focus Areas
         </h2>
         <ExpertiseChips />
-      </section>
-
-      <section className="space-y-3">
-        <h2 className="text-lg font-semibold text-slate-900 dark:text-slate-100">
-          Independence and Disclaimer
-        </h2>
-        <IndependenceDisclaimer />
       </section>
     </div>
   );

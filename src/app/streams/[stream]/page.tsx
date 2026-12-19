@@ -65,7 +65,7 @@ export default async function StreamPage({
             </h1>
             <p className="text-sm text-slate-600 dark:text-slate-300">{streamDef.description}</p>
           </div>
-          <div className="flex gap-2">
+          <div className="flex flex-wrap gap-2">
             {STREAMS.map((s) => (
               <Link
                 key={s.id}
@@ -86,7 +86,7 @@ export default async function StreamPage({
         </div>
       </section>
 
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
         {tracks.map((track, idx) => {
           const trackTopics = getTopicsByTrack(track.slug, true);
           return (

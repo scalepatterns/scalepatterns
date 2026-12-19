@@ -147,7 +147,7 @@ export const PATTERN_MATRIX_ENTRIES: PatternMatrixEntry[] = [
     id: 17,
     problem: "Low-latency internal service-to-service RPCs",
     pattern: "gRPC (Protobuf over HTTP/2)",
-    tradeoff: "Requires `.proto` schema governance and proxy for direct browser calls",
+    tradeoff: "Requires .proto schema governance and proxy for direct browser calls",
     category: "Traffic & APIs",
     topicSlug: "grpc",
   },
