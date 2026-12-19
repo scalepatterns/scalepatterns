@@ -14,7 +14,8 @@ import {
 import { loadTopicBySlug } from "@/lib/content";
 import { SITE_CONFIG } from "@/lib/site";
 import { OrganizationByline } from "@/components/CreatorProfile";
-import { Markdown } from "@/components/Markdown";
+import { Markdown, extractMarkdownHeadings } from "@/components/Markdown";
+import { TopicToc, TrackSidebar, type TocSectionLink } from "@/components/TopicSidebar";
 import { TopicSources } from "@/components/TopicSources";
 import { SimulatorHost } from "@/components/sims/SimulatorHost";
 import {
@@ -117,8 +118,30 @@ export default async function TopicPage({
       : {}),
   };
 
+  const beginnerHeadings = extractMarkdownHeadings(beginner, "beginner");
+  const intermediateHeadings = extractMarkdownHeadings(intermediate, "intermediate");
+  const sectionLinks: TocSectionLink[] = [
+    ...(catalogTopic.simulator || workedExample ? [{ id: "section-try-it", label: "Try it" }] : []),
+    { id: "section-quiz", label: "Quiz" },
+    { id: "section-scenario", label: "Production Scenario" },
+    ...(frontmatter.tradeoff ? [{ id: "section-tradeoff", label: "Trade-Off Drill" }] : []),
+    ...(frontmatter.sources && frontmatter.sources.length > 0
+      ? [{ id: "section-sources", label: "Primary Sources" }]
+      : []),
+    ...(relatedTopics.length > 0 ? [{ id: "section-related", label: "Related Topics" }] : []),
+  ];
+
   return (
-    <article className="space-y-8">
+    <div className="xl:grid xl:grid-cols-[15rem_minmax(0,1fr)_13rem] xl:gap-8 2xl:grid-cols-[16rem_minmax(0,1fr)_15rem] 2xl:gap-12">
+      <TrackSidebar
+        trackSlug={track.slug}
+        trackTitle={track.title}
+        streamTitle={stream?.shortTitle}
+        topics={trackTopics.map((t) => ({ slug: t.slug, number: t.number, title: t.title }))}
+        currentSlug={frontmatter.slug}
+      />
+
+      <article className="min-w-0 space-y-8">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
@@ -174,12 +197,12 @@ export default async function TopicPage({
       </header>
 
       <LevelTabs
-        beginner={<Markdown source={beginner} />}
-        intermediate={<Markdown source={intermediate} />}
+        beginner={<Markdown source={beginner} idPrefix="beginner" />}
+        intermediate={<Markdown source={intermediate} idPrefix="intermediate" />}
       />
 
       {catalogTopic.simulator || workedExample ? (
-        <section className="space-y-4">
+        <section id="section-try-it" className="scroll-mt-20 space-y-4">
           <h2 className="text-xl font-bold text-slate-900 dark:text-slate-100">Try it</h2>
           {catalogTopic.simulator ? (
             <SimulatorHost id={catalogTopic.simulator} slug={frontmatter.slug} />
@@ -189,38 +212,46 @@ export default async function TopicPage({
               <p className="mb-3 text-xs font-bold tracking-wider text-indigo-600 uppercase dark:text-indigo-400">
                 WORKED EXAMPLE
               </p>
-              <Markdown source={workedExample} />
+              <Markdown source={workedExample} idPrefix="example" />
             </div>
           ) : null}
         </section>
       ) : null}
 
-      <Quiz
-        slug={frontmatter.slug}
-        beginner={frontmatter.quiz.beginner}
-        intermediate={frontmatter.quiz.intermediate}
-      />
+      <div id="section-quiz" className="scroll-mt-20">
+        <Quiz
+          slug={frontmatter.slug}
+          beginner={frontmatter.quiz.beginner}
+          intermediate={frontmatter.quiz.intermediate}
+        />
+      </div>
 
-      <Scenario
-        promptNode={<Markdown source={frontmatter.scenario.prompt} />}
-        hints={frontmatter.scenario.hints}
-        answerNode={<Markdown source={frontmatter.scenario.answer} />}
-      />
+      <div id="section-scenario" className="scroll-mt-20">
+        <Scenario
+          promptNode={<Markdown source={frontmatter.scenario.prompt} idPrefix="scenario-prompt" />}
+          hints={frontmatter.scenario.hints}
+          answerNode={<Markdown source={frontmatter.scenario.answer} idPrefix="scenario-answer" />}
+        />
+      </div>
 
       {frontmatter.tradeoff ? (
-        <TradeoffDrill slug={frontmatter.slug} tradeoff={frontmatter.tradeoff} />
+        <div id="section-tradeoff" className="scroll-mt-20">
+          <TradeoffDrill slug={frontmatter.slug} tradeoff={frontmatter.tradeoff} />
+        </div>
       ) : null}
 
-      <TopicSources
-        slug={frontmatter.slug}
-        title={frontmatter.title}
-        sources={frontmatter.sources}
-        verifiedAt={frontmatter.verifiedAt}
-        updatedAt={frontmatter.updatedAt}
-      />
+      <div id="section-sources" className="scroll-mt-20">
+        <TopicSources
+          slug={frontmatter.slug}
+          title={frontmatter.title}
+          sources={frontmatter.sources}
+          verifiedAt={frontmatter.verifiedAt}
+          updatedAt={frontmatter.updatedAt}
+        />
+      </div>
 
       {relatedTopics.length > 0 ? (
-        <section className="space-y-2.5">
+        <section id="section-related" className="scroll-mt-20 space-y-2.5">
           <h2 className="text-sm font-semibold text-slate-700 dark:text-slate-300">
             Related Topics
           </h2>
@@ -268,5 +299,12 @@ export default async function TopicPage({
         )}
       </nav>
     </article>
+
+    <TopicToc
+      beginnerHeadings={beginnerHeadings}
+      intermediateHeadings={intermediateHeadings}
+      sectionLinks={sectionLinks}
+    />
+    </div>
   );
 }

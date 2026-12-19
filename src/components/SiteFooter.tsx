@@ -4,7 +4,7 @@ import { SITE_CONFIG } from "@/lib/site";
 export function SiteFooter() {
   return (
     <footer className="border-t border-slate-200 bg-slate-50/60 py-10 text-xs text-slate-600 dark:border-slate-800 dark:bg-slate-950/80 dark:text-slate-400">
-      <div className="mx-auto max-w-6xl space-y-6 px-4 sm:px-6">
+      <div className="mx-auto max-w-[1440px] space-y-6 px-4 sm:px-6 2xl:max-w-[1600px]">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-start">
           <div className="max-w-md space-y-1.5">
             <div className="text-sm font-bold text-slate-900 dark:text-slate-100">

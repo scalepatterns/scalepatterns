@@ -57,7 +57,7 @@ export default function RootLayout({
       </head>
       <body className="flex min-h-screen flex-col">
         <Header />
-        <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-8 sm:px-6">{children}</main>
+        <main className="mx-auto w-full max-w-[1440px] flex-1 px-4 py-8 sm:px-6 2xl:max-w-[1600px]">{children}</main>
         <SiteFooter />
       </body>
     </html>
