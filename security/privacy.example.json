@@ -1,0 +1,45 @@
+{
+  "description": "Sanitized example configuration for ScalePatterns local privacy scanner. Copy to .security-local/privacy.json (which is gitignored) and populate with real private identifiers.",
+  "personalNames": [
+    "Jane Example"
+  ],
+  "usernames": [
+    "exampleuser"
+  ],
+  "locations": [
+    "Exampleville"
+  ],
+  "roles": [
+    "Example Internal Role Title"
+  ],
+  "employers": [
+    "ExampleCorp"
+  ],
+  "internalDomains": [
+    "internal.examplecorp.invalid"
+  ],
+  "infrastructureIdentifiers": [
+    "acct-000000000000"
+  ],
+  "profileUrls": [
+    "https://www.linkedin.com/in/example-profile"
+  ],
+  "allowedEmailDomains": [
+    "example.com",
+    "example.org",
+    "example.net",
+    "scalepatterns.in",
+    "users.noreply.github.com"
+  ],
+  "allowedPlaceholderEmails": [
+    "a@b.com",
+    "user@test.local"
+  ],
+  "allowedPrivateIpCidrs": [
+    "10.0.0.",
+    "10.1.0.",
+    "10.2.0.",
+    "172.16.",
+    "192.168.1."
+  ]
+}

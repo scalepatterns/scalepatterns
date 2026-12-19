@@ -1,0 +1,49 @@
+title = "ScalePatterns Gitleaks Configuration"
+
+[extend]
+# Extend Gitleaks' built-in ruleset instead of replacing it.
+useDefault = true
+
+[[rules]]
+id = "scalepatterns-db-url-with-credentials"
+description = "Database connection string containing embedded username and password"
+regex = '''(?i)\b(?:postgres(?:ql)?|mysql|mariadb|mongodb(?:\+srv)?|redis|rediss)://[^:\s"'`/@]+:[^@\s"'`]+@[^\s"'`]+'''
+tags = ["database", "credentials"]
+
+[[rules]]
+id = "scalepatterns-webhook-url"
+description = "Incoming webhook URL (Slack, Discord, Teams)"
+regex = '''https://(?:hooks\.slack\.com/services|discord(?:app)?\.com/api/webhooks)/[A-Za-z0-9/_-]+'''
+tags = ["webhook", "secret"]
+
+[[rules]]
+id = "scalepatterns-generic-password-assignment"
+description = "Hardcoded non-placeholder password or client secret assignment"
+regex = '''(?i)\b(?:db_password|admin_password|root_password|client_secret|api_secret)\s*[:=]\s*["']([^"'\s]{12,})["']'''
+secretGroup = 1
+tags = ["credentials"]
+
+  [[rules.allowlists]]
+  description = "Ignore clearly synthetic placeholder values in tutorials and templates"
+  regexes = [
+    '''(?i)^(?:example|placeholder|changeme|change[-_]me|your[_-]|<|\$|\{|\*+|dummy|fake|redacted)''',
+  ]
+
+[allowlist]
+description = "Narrowly scoped exclusions for build artifacts, lockfiles, and verified non-secret educational placeholders"
+paths = [
+  '''^\.git/''',
+  '''^node_modules/''',
+  '''^\.next/''',
+  '''^out/''',
+  '''^\.security-local/''',
+  '''^\.security-reports/''',
+  '''^package-lock\.json$''',
+]
+regexes = [
+  # Verified local Docker Compose educational example using default local dev placeholder host "db"
+  '''postgresql://postgres:postgres@db:5432/app''',
+  # Regex pattern definitions in security tutorial scripts (not literal credentials)
+  '''re\.compile\(r"\\?b?sk-\[A-Za-z0-9\]''',
+  '''SECRET_(?:RE|PATTERN)\s*=\s*re\.compile\(''',
+]

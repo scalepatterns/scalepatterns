@@ -1,0 +1,48 @@
+name: Topic Inaccuracy Report
+description: Report a technical inaccuracy, outdated API/spec, or ambiguous quiz question in a ScalePatterns topic.
+title: "[Accuracy] "
+labels: ["content-accuracy"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for helping keep ScalePatterns accurate and aligned with primary industrial standards.
+  - type: input
+    id: topic_slug
+    attributes:
+      label: Topic slug
+      description: e.g. cors, retries, ssrf
+    validations:
+      required: true
+  - type: input
+    id: last_updated
+    attributes:
+      label: Verified / Updated date shown on page
+      description: Optional YYYY-MM-DD date shown on the topic page
+  - type: dropdown
+    id: section
+    attributes:
+      label: Section with issue
+      options:
+        - Beginner lesson
+        - Intermediate lesson
+        - Worked Example / Simulator
+        - Quiz question or answer
+        - Production Scenario
+        - Primary Sources / References
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: What is inaccurate or misleading?
+      description: Please describe the discrepancy and how it differs from standard/official behavior.
+    validations:
+      required: true
+  - type: textarea
+    id: primary_source
+    attributes:
+      label: Authoritative primary source (RFC, OWASP, NIST, official docs)
+      description: Link to the official documentation or specification supporting the correction.
+    validations:
+      required: true

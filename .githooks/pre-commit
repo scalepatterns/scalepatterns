@@ -1,0 +1,21 @@
+#!/bin/sh
+set -eu
+
+# ScalePatterns pre-commit protection hook
+# Runs against the actual Git index (not just the working tree).
+
+REPO_ROOT="$(git rev-parse --show-toplevel)"
+cd "$REPO_ROOT"
+
+if ! command -v node >/dev/null 2>&1; then
+  echo "[pre-commit] ERROR: node is required to run security checks." >&2
+  exit 2
+fi
+
+echo "[pre-commit] 1/2 Running sensitive-file, artifact, and privacy scan on staged index..."
+node scripts/security/privacy-scan.mjs --mode=staged
+
+echo "[pre-commit] 2/2 Running Gitleaks secret scan on staged index..."
+node scripts/security/gitleaks-run.mjs --mode=staged
+
+echo "[pre-commit] All staged security checks passed."

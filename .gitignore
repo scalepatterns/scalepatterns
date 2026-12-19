@@ -1,0 +1,79 @@
+# Dependencies and build artifacts
+node_modules/
+.next/
+out/
+dist/
+.buildtest/
+coverage/
+*.tsbuildinfo
+next-env.d.ts
+
+# Environment and local configuration
+.env
+.env.*
+!.env.example
+*.env
+.envrc
+*.local
+
+# Credentials and secrets
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+id_rsa*
+id_ed25519*
+credentials.json
+service-account*.json
+secrets.*
+.npmrc
+.netrc
+
+# Cloud and infrastructure credentials
+.aws/
+.azure/
+.gcloud/
+.kube/
+.ssh/
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+
+# AI development tools
+.agents/
+.codex/
+.claude/
+.cursor/
+.gemini/
+.antigravity/
+.mcp.json
+
+# IDE and operating system
+.vscode/
+.idea/
+.DS_Store
+.AppleDouble
+._*
+*.swp
+
+# Logs, diagnostics, and backups
+*.log
+logs/
+*.har
+*.bak
+*.backup
+*.sql
+*.sqlite
+*.db
+*.dump
+
+# Private development files
+private/
+personal/
+scratch/
+tmp/
+.security-local/
+.security-reports/

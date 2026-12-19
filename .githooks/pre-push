@@ -1,0 +1,31 @@
+#!/bin/sh
+set -eu
+
+# ScalePatterns pre-push protection hook
+# Scans all outgoing commits (including initial push and new branches)
+# so secrets/PII introduced and removed inside the push range are caught.
+
+REPO_ROOT="$(git rev-parse --show-toplevel)"
+cd "$REPO_ROOT"
+
+if ! command -v node >/dev/null 2>&1; then
+  echo "[pre-push] ERROR: node is required to run security checks." >&2
+  exit 2
+fi
+
+PUSH_REFS="$(cat)"
+
+echo "[pre-push] 1/3 Validating repository Git identity..."
+node scripts/security/verify-identity.mjs
+
+if [ -n "$PUSH_REFS" ]; then
+  echo "[pre-push] 2/3 Running Gitleaks secret scan on outgoing commits..."
+  printf '%s\n' "$PUSH_REFS" | node scripts/security/gitleaks-run.mjs --mode=push --stdin-push
+
+  echo "[pre-push] 3/3 Running privacy and sensitive-file scan on outgoing commits..."
+  printf '%s\n' "$PUSH_REFS" | node scripts/security/privacy-scan.mjs --mode=push --stdin-push
+else
+  echo "[pre-push] No ref updates provided on stdin."
+fi
+
+echo "[pre-push] All outgoing security checks passed."
