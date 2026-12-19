@@ -10,7 +10,7 @@ verifiedAt: "2026-12-04"
 sources:
   - title: NIST SP 800-160 Vol. 1 — Systems Security Engineering (Requirements)
     org: NIST
-    url: https://csrc.nist.gov/publications/detail/sp/800-160/vol-1/rev-1/final
+    url: https://csrc.nist.gov/publications/detail/sp/800-160/vol-1-rev-1/final
     type: standard
     verifiedAt: "2026-12-04"
   - title: Google SRE — Service Level Objectives

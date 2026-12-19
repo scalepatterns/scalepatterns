@@ -15,7 +15,7 @@ sources:
     verifiedAt: "2026-12-04"
   - title: NIST Cybersecurity Framework (CSF) 2.0
     org: NIST
-    url: https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.29.pdf
+    url: https://csrc.nist.gov/pubs/cswp/29/the-nist-cybersecurity-framework-csf-20/final
     type: standard
     verifiedAt: "2026-12-04"
 prerequisites:
