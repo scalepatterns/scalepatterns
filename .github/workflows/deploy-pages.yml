@@ -66,13 +66,7 @@ jobs:
 
       - name: Build static export for GitHub Pages
         env:
-          # Temporary default project URL (https://scalepatterns.github.io/scalepatterns/).
-          # When switching to the custom domain scalepatterns.in later:
-          #   1. Remove NEXT_BASE_PATH (or set it to "")
-          #   2. Set NEXT_PUBLIC_SITE_URL to https://scalepatterns.in
-          #   3. Add public/CNAME containing scalepatterns.in
-          NEXT_BASE_PATH: /scalepatterns
-          NEXT_PUBLIC_SITE_URL: https://scalepatterns.github.io/scalepatterns
+          NEXT_PUBLIC_SITE_URL: https://scalepatterns.in
           NEXT_PUBLIC_REPO_URL: https://github.com/scalepatterns/scalepatterns
         run: npm run build
 
